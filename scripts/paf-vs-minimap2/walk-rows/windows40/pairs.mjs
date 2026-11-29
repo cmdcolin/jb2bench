@@ -6,7 +6,7 @@ import { leftoverAligner } from './leftover.mjs'
 import {
   anchorAligner,
   lanePairAligner,
-} from './src/WalkTabixSyntenyAdapter/walkLanes.ts'
+} from './src/GfaWalksSyntenyAdapter/walkLanes.ts'
 
 const WALKS =
   'https://jbrowse.org/demos/hprc/hprc-v2.1-mc-grch38-f8.GRCh38.walks.gz'

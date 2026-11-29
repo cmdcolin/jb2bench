@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs'
 import { firstValueFrom } from 'rxjs'
 import { toArray } from 'rxjs/operators'
 
-import Walk from './WalkTabixSyntenyAdapter.ts'
+import Walk from './GfaWalksSyntenyAdapter.ts'
 import walkSchema from './configSchema.ts'
 
 import type { Feature } from '@jbrowse/core/util'
