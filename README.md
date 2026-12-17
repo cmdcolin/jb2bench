@@ -110,6 +110,14 @@ jb2bench v1.0.0 accompanies the paper
 (*Frontiers in Bioinformatics*, 2026). [`CITATION.cff`](CITATION.cff) has the
 citation for the paper and for this repository.
 
+## Data
+
+The raw timing results are in `results/` and `ecosystem/results/`. The simulated
+alignments behind the timings are attached to the
+[v1.0.0 release](https://github.com/cmdcolin/jb2bench/releases/tag/v1.0.0) as
+`jb2bench-corpus-v1.0.0.tar`; [`docs/corpus.md`](docs/corpus.md) describes the
+files and how to unpack them.
+
 ## License
 
 The code and results in this repository are under the Apache License 2.0

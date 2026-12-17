@@ -9,6 +9,13 @@ different reads from the ones behind the published timings. `data/SHA256SUMS`
 lists the checksums of the files that were benchmarked; check a copy of them
 with `cd data && sha256sum -c SHA256SUMS`.
 
+The benchmarked files are attached to the v1.0.0 release as a 1.35 GB tar:
+
+```bash
+curl -LO https://github.com/cmdcolin/jb2bench/releases/download/v1.0.0/jb2bench-corpus-v1.0.0.tar
+tar xf jb2bench-corpus-v1.0.0.tar --strip-components=1 -C data
+```
+
 - `hg19mod.fa` (+ `.fai`) — a 250 kb slice of hg19 chr22, contig `chr22_mask`.
   Tracked; it is the input everything else is derived from.
 - `*.bam` / `*.cram` (+ indexes) — simulated alignments at 20x / 200x / 1000x
