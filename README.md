@@ -116,6 +116,11 @@ jb2bench v1.0.0 accompanies the paper
 (*Frontiers in Bioinformatics*, 2026). [`CITATION.cff`](CITATION.cff) has the
 citation for the paper and for this repository.
 
+The repository is archived at Zenodo:
+[10.5281/zenodo.25342293](https://doi.org/10.5281/zenodo.25342293) for v1.0.0, and
+[10.5281/zenodo.25342292](https://doi.org/10.5281/zenodo.25342292) for the latest
+version.
+
 ## Data
 
 The raw timing results are in `results/` and `ecosystem/results/`. The simulated
