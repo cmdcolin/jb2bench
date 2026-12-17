@@ -102,3 +102,23 @@ cd ecosystem && make bench
 
 See [`docs/running.md`](docs/running.md) for the full command reference,
 per-benchmark flags, and why the machine must be idle before any timing run.
+
+## Citation
+
+jb2bench v1.0.0 accompanies the paper
+[Scaling interactive genome visualization in JBrowse 2](https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2026.2021678/abstract)
+(*Frontiers in Bioinformatics*, 2026). [`CITATION.cff`](CITATION.cff) has the
+citation for the paper and for this repository.
+
+## License
+
+The code and results in this repository are under the Apache License 2.0
+([`LICENSE`](LICENSE)). Third-party files keep the terms of their authors:
+
+- `crosstool/igv-2.12.1.esm.js` is a copy of the igv.js 2.12.1 bundle.
+- `scripts/flamegraph/flamegraph.pl` is under the CDDL 1.0.
+- `scripts/cluster/vendor/greenelab-hclust.js` is under the MIT license in
+  `scripts/cluster/vendor/LICENSE.greenelab`.
+- `ecosystem/paper-2019/` is a copy of a repository that has no license file.
+- `data/R103.model` is the error model distributed with pbsim, and the reference
+  sequences in `data/` come from the human genome assembly.

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use these benchmarks or results, please cite the paper and this archive.
+title: "jb2bench: benchmarks for JBrowse 2"
+type: software
+version: 1.0.0
+license: Apache-2.0
+repository-code: https://github.com/cmdcolin/jb2bench
+authors:
+  - family-names: Diesh
+    given-names: Colin
+preferred-citation:
+  type: article
+  title: Scaling interactive genome visualization in JBrowse 2
+  journal: Frontiers in Bioinformatics
+  year: 2026
+  doi: 10.3389/fbinf.2026.2021678
+  authors:
+    - family-names: Diesh
+      given-names: Colin
+    - family-names: Stevens
+      given-names: Garrett
+    - family-names: Hogue
+      given-names: Greg
+    - family-names: Stein
+      given-names: Lincoln
+    - family-names: Holmes
+      given-names: Ian

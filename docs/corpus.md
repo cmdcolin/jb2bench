@@ -2,8 +2,12 @@
 
 ## Building it
 
-`data/` holds one reference and the alignments simulated against it. All of it
-except the reference is untracked and regenerable — roughly 750 MB.
+`data/` holds two references and the alignments simulated against them. The
+alignments are untracked because of their size. The scripts below simulate an
+equivalent corpus, but wgsim and pbsim seed from the clock, so a new run gives
+different reads from the ones behind the published timings. `data/SHA256SUMS`
+lists the checksums of the files that were benchmarked; check a copy of them
+with `cd data && sha256sum -c SHA256SUMS`.
 
 - `hg19mod.fa` (+ `.fai`) — a 250 kb slice of hg19 chr22, contig `chr22_mask`.
   Tracked; it is the input everything else is derived from.
