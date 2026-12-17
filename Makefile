@@ -460,9 +460,8 @@ paper-figs:
 	   Rscript scripts/paperfigs/bgzfpool.R; \
 	 else echo "no results/paper/bgzfpool.csv; run make bgzfpool then make paper-data"; fi
 
-# The cluster pair reads jbrowse-components, not this repo, so it is skipped
-# rather than fatal when that checkout is not beside us: the other four are the
-# ones a benchmark run here invalidates.
+# clusterphases-data.R reads jbrowse-components, so it is skipped when that
+# checkout is not beside this one.
 JB2 ?= $(HOME)/src/jbrowse-components
 paper-data:
 	Rscript scripts/paperfigs/perf-data.R .
@@ -478,11 +477,11 @@ paper-data:
 	@if [ -f results/bgzfpool-standalone.json ]; then \
 	   Rscript scripts/paperfigs/bgzfpool-data.R .; \
 	 else echo "no bgzfpool run on disk; bgzfpool.csv is left as committed"; fi
+	Rscript scripts/paperfigs/cluster-data.R .
 	@if [ -d $(JB2) ]; then \
-	   Rscript scripts/paperfigs/cluster-data.R $(JB2); \
 	   Rscript scripts/paperfigs/clusterphases-data.R . $(JB2) \
 	     || echo "clusterphases.csv left as committed, for the reason above"; \
-	 else echo "no $(JB2); the clustering CSVs are left as committed"; fi
+	 else echo "no $(JB2); clusterphases.csv is left as committed"; fi
 
 # What a wasm port has to beat before it is worth writing: the cost of copying
 # its input into the wasm heap and its result back out. Reads BAM through the

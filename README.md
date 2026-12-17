@@ -1,5 +1,10 @@
 # jb2bench
 
+This repository holds the benchmarks for the paper
+[Scaling interactive genome visualization in JBrowse 2](https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2026.2021678/abstract).
+[`docs/paper.md`](docs/paper.md) lists the data behind each benchmark figure and
+table.
+
 Benchmarks for JBrowse 2, at two layers:
 
 - **The browser** — how fast a track renders and how it behaves under
@@ -39,6 +44,7 @@ numbers describe the same bytes.
 
 Full documentation lives in [`docs/`](docs/):
 
+- [`docs/paper.md`](docs/paper.md) — the script, data and raw runs behind each benchmark figure and table in the paper
 - [`docs/corpus.md`](docs/corpus.md) — what's in `data/` and how to regenerate it
 - [`docs/benchmarks.md`](docs/benchmarks.md) — what each benchmark measures and why
 - [`docs/builds.md`](docs/builds.md) — the `builds/` under test, including the 2023-paper baseline

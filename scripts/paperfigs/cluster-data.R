@@ -1,42 +1,26 @@
 #!/usr/bin/env Rscript
 # Extract the clustering distance-build measurement into results/paper/cluster.csv:
-# the wasm and WebGPU columns from the measurement record jbrowse-components
-# keeps, and both JavaScript columns from this repo's own sweep.
+# the wasm and WebGPU columns from results/cluster-distance-local.json, and both
+# JavaScript columns from results/cluster-distance-sweep.json.
 #
 # Split from cluster.R for the same reason perf-data.R is split from its
 # figures: nothing measured is typed by hand, and cluster.csv is committed, so
-# the figure redraws from it. This is the only script here that needs a
-# jbrowse-components checkout.
+# the figure redraws from it. Both files were measured on the same machine, on
+# the same dosage matrices, so the gaps between the curves are the algorithms'.
 #
-# THE JS COLUMNS COME FROM results/cluster-distance-sweep.json, not from the
-# record. The record's own `js` column was measured on a different machine
-# (node 24, Linux) against synthetic data, and it says so: it "establishes the
-# pre-wasm baseline's order of magnitude, not a fifth arm of the idle-machine
-# sitting above". That was tolerable while JS was one curve among four whose
-# job was to sit at the top. It is not tolerable now that the figure draws an
-# optimized JS curve beside it, because the gap between the two IS the
-# algorithm claim, and half of it would be the two machines. distance-sweep.mjs
-# re-measures both arms here, on the real dosage matrices, on the same 2019
-# MacBook Pro the record's wasm and WebGPU columns were taken on.
-#
-#   Rscript scripts/paperfigs/cluster-data.R [path-to-jbrowse-components] [path-to-jb2bench]
+#   Rscript scripts/paperfigs/cluster-data.R [path-to-jb2bench]
 
 suppressPackageStartupMessages(library(jsonlite))
 
 a <- commandArgs(trailingOnly = TRUE)
-jb2 <- if (is.na(a[1])) Sys.getenv("JB2", file.path(Sys.getenv("HOME"), "src/jbrowse-components")) else a[1]
-bench <- if (is.na(a[2])) Sys.getenv("JB2BENCH", ".") else a[2]
+bench <- if (is.na(a[1])) Sys.getenv("JB2BENCH", ".") else a[1]
 
-# CLUSTER_RECORD names a record measured somewhere other than the
-# jbrowse-components store. The store's own record is a 2019 MacBook Pro, and
-# joining its wasm and WebGPU columns to JS columns swept on a different box is
-# the cross-machine mixing the header above exists to forbid -- so a run that
-# re-measures all four arms on one machine points this at its own record rather
-# than editing the store's.
+# CLUSTER_RECORD names another record, for a run that re-measures every arm on
+# a different machine.
 record <- Sys.getenv("CLUSTER_RECORD",
-                     file.path(jb2, "agent-docs/measurements/cluster-distance-gpu.json"))
+                     file.path(bench, "results/cluster-distance-local.json"))
 if (!file.exists(record)) {
-  stop("no ", record, "; pass the jbrowse-components path as an argument")
+  stop("no ", record, "; run node scripts/cluster/localrecord.mjs")
 }
 sweepFile <- file.path(bench, "results/cluster-distance-sweep.json")
 if (!file.exists(sweepFile)) {
